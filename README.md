@@ -1,36 +1,213 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# FixMyCampus – Campus Issue Reporter
 
-## Getting Started
+FixMyCampus is a campus issue reporting platform developed using Next.js and React. It allows students to report campus problems, track complaint progress, and helps administrators manage and resolve reported issues.
 
-First, run the development server:
+## Features
+
+### Student Features
+- Student login and dashboard.
+- Submit campus complaints.
+- Select complaint categories.
+- Add issue title, description, and location.
+- Attach photos of reported issues.
+- Generate a unique complaint ID.
+- Track complaint status.
+- View previous complaints.
+
+### Admin Features
+- Admin dashboard with complaint statistics.
+- View all submitted complaints.
+- Search and filter complaints.
+- Update complaint status.
+- Assign priorities to complaints.
+- View individual complaint details.
+- Monitor pending, ongoing, and resolved complaints.
+
+### AI-Powered Features
+- AI-based complaint categorization.
+- Intelligent priority recommendations.
+- Automatic complaint summarization.
+- Duplicate complaint detection.
+- AI-generated resolution suggestions.
+
+### Additional Features
+- Responsive design for mobile and desktop.
+- Interactive dashboard with charts.
+- Form validation.
+- LocalStorage-based data persistence.
+- Context API for shared complaint data.
+- Multilingual support (planned).
+
+## Technologies Used
+
+- **Framework:** Next.js
+- **Frontend:** React.js
+- **Language:** JavaScript
+- **Styling:** Tailwind CSS
+- **State Management:** React Hooks and Context API
+- **Storage:** Browser LocalStorage
+- **Icons:** Lucide React
+- **Charts:** Recharts
+- **AI Integration:** Gemini AI (planned)
+- **Deployment:** Vercel (planned)
+
+## Project Folder Structure
+
+```text
+fixmycampus/
+│
+├── public/
+│   └── Static assets such as images and icons
+│
+├── src/
+│   │
+│   ├── app/
+│   │   ├── layout.js
+│   │   ├── page.js
+│   │   ├── globals.css
+│   │   │
+│   │   ├── login/
+│   │   │   └── page.js
+│   │   │
+│   │   ├── student/
+│   │   │   └── page.js
+│   │   │
+│   │   ├── report/
+│   │   │   └── page.js
+│   │   │
+│   │   ├── track/
+│   │   │   └── page.js
+│   │   │
+│   │   ├── admin/
+│   │   │   └── page.js
+│   │   │
+│   │   ├── complaint/
+│   │   │   └── [id]/
+│   │   │       └── page.js
+│   │   │
+│   │   └── components/
+│   │       ├── Navbar.js
+│   │       ├── Sidebar.js
+│   │       ├── ComplaintCard.js
+│   │       ├── StatusBadge.js
+│   │       └── ProtectedRoute.js
+│   │
+│   ├── context/
+│   │   └── ComplaintContext.js
+│   │
+│   └── services/
+│       └── aiService.js
+│
+├── package.json
+└── README.md
+```
+
+## Folder and File Description
+
+### 1. public/
+Stores static assets used throughout the application, such as images, logos, and icons.
+
+### 2. src/app/
+Contains the main application pages and routing structure.
+
+| File / Folder | Purpose |
+|---|---|
+| `layout.js` | Defines the common application layout and providers. |
+| `page.js` | Displays the home page. |
+| `globals.css` | Contains global styling and Tailwind CSS. |
+| `login/page.js` | Handles the login interface. |
+| `student/page.js` | Displays the student dashboard. |
+| `report/page.js` | Provides the complaint submission form. |
+| `track/page.js` | Allows students to track complaints. |
+| `admin/page.js` | Displays the admin dashboard and management features. |
+| `complaint/[id]/page.js` | Displays individual complaint details using its ID. |
+
+### 3. src/app/components/
+Contains reusable UI components used across different pages.
+
+| Component | Purpose |
+|---|---|
+| `Navbar.js` | Navigation bar for the application. |
+| `Sidebar.js` | Sidebar navigation for dashboards. |
+| `ComplaintCard.js` | Displays complaint information in card format. |
+| `StatusBadge.js` | Displays complaint status with visual indicators. |
+| `ProtectedRoute.js` | Provides demo-level access control for protected pages. |
+
+### 4. src/context/
+Contains shared application state.
+
+- `ComplaintContext.js` – Manages complaint data and provides shared functions using React Context API. It also handles LocalStorage persistence.
+
+### 5. src/services/
+Contains service-related logic.
+
+- `aiService.js` – Handles AI-related operations such as complaint classification, priority suggestions, and summarization. 
+
+## Installation and Setup
+
+### Step 1: Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### Step 2: Open the Project Folder
+
+```bash
+cd fixmycampus
+```
+
+### Step 3: Install Dependencies
+
+```bash
+npm install
+npm install lucide-react recharts
+```
+
+### Step 4: Start the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Step 5: Open in Browser
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Visit:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+http://localhost:3000
+```
 
-## Learn More
+## Complaint Categories
 
-To learn more about Next.js, take a look at the following resources:
+- Infrastructure
+- Electricity
+- Water Supply
+- Cleanliness
+- Technology
+- Other
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Complaint Status
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Pending:** Complaint has been submitted and is awaiting action.
+- **In Progress:** Complaint is currently being addressed.
+- **Resolved:** Reported issue has been resolved.
 
-## Deploy on Vercel
+## Future Enhancements
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Integration with a secure backend and database.
+- Secure user authentication.
+- Gemini AI integration.
+- Email and notification system.
+- Photo upload and storage.
+- Multilingual interface.
+- Live deployment.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Objective
+
+To provide a simple and efficient digital platform for reporting, tracking, and managing campus issues while improving communication between students and campus administrators.
+
+---
+
+**Project Name:** FixMyCampus  
+**Tagline:** Report Issues. Track Progress. Improve Campus.
